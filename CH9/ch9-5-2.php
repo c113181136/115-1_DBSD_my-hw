@@ -7,15 +7,12 @@
 <body>
 <font color="red">
 <?php
-// 是否是表單送回
 if (isset($_POST["Send"])) { 
-   $to = $_POST["To"]; // 取得表單欄位內容
+   $to = $_POST["To"]; 
    $from = $_POST["From"];
    $subject = $_POST["Subject"];
    $body = $_POST["TextBody"];
-   // 建立郵件標頭
    $header = "From: $from \nReply-To: $from \n"; 
-   // 送出郵件
    if (mail($to, $subject, $body, $header))
       echo "郵件已經成功的寄出! <br/>";
    else
